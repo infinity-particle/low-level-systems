@@ -32,8 +32,8 @@ use IEEE.STD_LOGIC_1164.ALL;
 --use UNISIM.VComponents.all;
 
 entity UsingLogicalElements is
-    Port ( DATA : std_logic_vector(7 downto 0);
-               SEL : std_logic_vector(2 downto 0);
+    Port ( data : std_logic_vector(7 downto 0);
+               data_select : std_logic_vector(2 downto 0);
                G : in std_logic;
                Y : out STD_LOGIC;
                W : out STD_LOGIC);
@@ -42,14 +42,14 @@ end UsingLogicalElements;
 architecture Behavioral of UsingLogicalElements is
     signal temp: std_logic;
 begin
-    temp <= (((not SEL(2)) and (not SEL(1)) and (not SEL(0)) and DATA(0)) or
-           ((not SEL(2)) and (not SEL(1)) and SEL(0) and DATA(1)) or
-           ((not SEL(2)) and SEL(1) and (not SEL(0)) and DATA(2)) or
-           ((not SEL(2)) and SEL(1) and SEL(0) and DATA(3)) or
-           (SEL(2) and (not SEL(1)) and (not SEL(0)) and DATA(4)) or
-           (SEL(2) and (not SEL(1)) and SEL(0) and DATA(5)) or
-           (SEL(2) and SEL(1) and (not SEL(0)) and DATA(6)) or
-           (SEL(2) and SEL(1) and SEL(0) and DATA(7))) and (not G);
-    Y <= temp;
-    W <= not temp;       
+    temp <= (((not data_select(2)) and (not data_select(1)) and (not data_select(0)) and data(0)) or
+           ((not data_select(2)) and (not data_select(1)) and data_select(0) and data(1)) or
+           ((not data_select(2)) and data_select(1) and (not data_select(0)) and data(2)) or
+           ((not data_select(2)) and data_select(1) and data_select(0) and data(3)) or
+           (data_select(2) and (not data_select(1)) and (not data_select(0)) and data(4)) or
+           (data_select(2) and (not data_select(1)) and data_select(0) and data(5)) or
+           (data_select(2) and data_select(1) and (not data_select(0)) and data(6)) or
+           (data_select(2) and data_select(1) and data_select(0) and data(7))) and (not G);
+    y <= temp;
+    w <= not temp;       
 end Behavioral;
