@@ -1,0 +1,32 @@
+# ── Assembly: C/C++ build artifacts ──────────────────────────────────────────
+*.slo
+*.lo
+*.o
+*.obj
+*.gch
+*.pch
+*.so
+*.dylib
+*.dll
+*.mod
+*.lai
+*.la
+*.a
+*.lib
+*.exe
+*.out
+*.app
+
+# ── VHDL: Vivado project artifacts ───────────────────────────────────────────
+# Ignore everything in vhdl/ then whitelist only source file types
+vhdl/**
+!vhdl/**/
+!vhdl/**/*.vhd
+!vhdl/**/*.v
+!vhdl/**/*.xpr
+!vhdl/**/*.xdc
+!vhdl/**/*.xci
+!vhdl/**/*.tcl
+!vhdl/**/*.bd
+!vhdl/**/*.mem
+!vhdl/**/*.coe
